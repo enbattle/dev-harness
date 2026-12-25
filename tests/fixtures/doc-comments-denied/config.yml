@@ -1,0 +1,5 @@
+version: 1
+prose:
+  comments:
+    mode: deny-new
+    doc_comments: deny

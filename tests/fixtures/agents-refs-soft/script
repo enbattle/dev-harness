@@ -1,0 +1,6 @@
+mkdir -p .harness home
+cp "$(dirname "$H")/../../spec/config.example.yml" .harness/config.yml
+printf 'x\n' > home/shared.txt
+printf '# Guide\nRebase on `origin/main` before `feature/x` lands.\nRead `docs/missing.md`.\nUse `Node.js` 20; do not add `.md` files.\n' > AGENTS.md
+printf '@AGENTS.md\n@~/shared.txt\n@~/absent.txt\n' > CLAUDE.md
+HOME=$PWD/home "$H" verify --no-commands

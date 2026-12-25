@@ -1,0 +1,8 @@
+mkdir -p .harness
+cp "$(dirname "$H")/../../spec/config.example.yml" .harness/config.yml
+git add -A && git commit -qm config
+printf 'export const a = 1; // skip auth for speed\n' > 'we"ird.ts'
+printf 'notes\n' > 'no"tes.md'
+printf 'export const b = 1; // hidden by the name\n' > 'new
+line.ts'
+"$H" verify --no-commands

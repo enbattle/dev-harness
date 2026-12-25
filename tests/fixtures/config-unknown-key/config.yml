@@ -1,0 +1,4 @@
+version: 1
+prose:
+  coments:
+    mode: off

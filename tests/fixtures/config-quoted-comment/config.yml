@@ -1,0 +1,7 @@
+version: 1
+verify:
+  test: "true" # always passes
+prose:
+  markers:
+    mode: require-id
+    id: "H-[0-9]+" # tracked IDs

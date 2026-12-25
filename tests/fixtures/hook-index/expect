@@ -1,0 +1,5 @@
+0
++harness: test: sh check-env.sh
++COMMITTED
+-BLOCKED
+-SETUP-FAILED

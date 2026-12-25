@@ -1,0 +1,7 @@
+"$H" init --hook >/dev/null
+printf 'test -z "${GIT_INDEX_FILE:-}"\n' > check-env.sh
+sed 's/^  test: ""$/  test: "sh check-env.sh"/' .harness/config.yml > c && mv c .harness/config.yml
+printf 'export const a = 1;\n' > a.ts
+git add -A && git commit -qm setup || echo SETUP-FAILED
+printf 'export const a = 2;\n' > a.ts
+if git commit -qam change; then echo COMMITTED; else echo BLOCKED; fi

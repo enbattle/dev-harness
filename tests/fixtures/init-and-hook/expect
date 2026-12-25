@@ -1,0 +1,8 @@
+0
++harness: wrote .harness/config.yml
++harness: wrote AGENTS.md
++harness: installed
++harness: verify passed
++comment a.ts:1: new code comment
++BLOCKED
+-COMMITTED

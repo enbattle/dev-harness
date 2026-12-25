@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/enbattle/dev-harness/spec/config.schema.json",
+  "title": "dev-harness config (.harness/config.yml)",
+  "description": "Written in a strict YAML subset: 'key: value' pairs, nested keys and '- item' lists of strings. No flow collections, anchors, block scalars or tags.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "verify": {
+      "description": "Shell commands run from the repo root, in this order. The first failure stops the run. Empty or missing steps are skipped.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "typecheck": {
+          "type": "string"
+        },
+        "lint": {
+          "type": "string"
+        },
+        "test": {
+          "type": "string"
+        },
+        "run": {
+          "type": "string",
+          "description": "Runtime check that drives the app (Layer 3)."
+        }
+      }
+    },
+    "prose": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "comments": {
+          "description": "New code comments on changed lines fail unless allowed. Always allowed: shebang on line 1, tool directives (eslint, noqa, shellcheck, @ts-, go:, ...), license headers, and comment blocks that cite a tracked ID next to a marker.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mode": {
+              "enum": [
+                "deny-new",
+                "off"
+              ],
+              "default": "deny-new"
+            },
+            "doc_comments": {
+              "enum": [
+                "allow",
+                "deny"
+              ],
+              "default": "allow",
+              "description": "/** */, ///, //! doc comments."
+            },
+            "allow": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "description": "POSIX ERE matched against the comment text."
+              }
+            }
+          }
+        },
+        "markers": {
+          "description": "Words that announce unfinished or excused work must cite a tracked ID. Checked in comments of code files and in every line of other text files, outside `backtick` spans.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mode": {
+              "enum": [
+                "require-id",
+                "off"
+              ],
+              "default": "require-id"
+            },
+            "pattern": {
+              "type": "string",
+              "default": "todo|fixme|hack|xxx|for now|temporary|workaround",
+              "description": "POSIX ERE alternation, matched case-insensitively as whole words."
+            },
+            "id": {
+              "type": "string",
+              "default": "H-[0-9]+",
+              "description": "POSIX ERE for a tracked ID."
+            }
+          }
+        },
+        "new_markdown": {
+          "description": "New markdown files (.md, .mdx, .markdown) fail outside the allowed paths.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mode": {
+              "enum": [
+                "deny-new",
+                "off"
+              ],
+              "default": "deny-new"
+            },
+            "allow": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "description": "'dir/' matches a prefix, 'a/b.md' matches one path, 'NAME.md' matches that file name anywhere."
+              }
+            }
+          }
+        },
+        "agents_md": {
+          "description": "Whole-file checks on agent instruction files, run on every verify.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mode": {
+              "enum": [
+                "check",
+                "off"
+              ],
+              "default": "check"
+            },
+            "max_lines": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 60
+            },
+            "check_refs": {
+              "type": "boolean",
+              "default": true,
+              "description": "Backticked paths and '@path' imports must exist."
+            },
+            "paths": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "default": [
+                "AGENTS.md"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "exclude": {
+      "description": "Path prefixes the diff-based prose checks (comment, marker, markdown) ignore. '.harness/' is always ignored. The agents_md check always reads its listed paths.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

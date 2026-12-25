@@ -1,0 +1,2 @@
+#!/bin/sh
+exec "${HARNESS:-harness}" verify --staged

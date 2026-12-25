@@ -1,0 +1,8 @@
+1
++agents AGENTS.md:2: `src/gone.ts` does not exist
++agents AGENTS.md:4: `scripts/missing.sh` does not exist
++agents CLAUDE.md:2: `MISSING.md` does not exist
+-`src/ok.ts`
+-`AGENTS.md`
+-`src`
+-`src/ok.ts --check`

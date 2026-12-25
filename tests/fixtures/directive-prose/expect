@@ -1,0 +1,11 @@
+1
++comment src/a.ts:1: new code comment
++comment src/a.ts:3: new code comment
+-src/a.ts:4
+-src/a.ts:6
+-src/a.ts:8
+-src/a.ts:9
++comment src/a.ts:10: new code comment
++comment src/a.ts:12: new code comment
+-src/a.ts:14
+-src/t.py

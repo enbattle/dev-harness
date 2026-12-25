@@ -1,0 +1,5 @@
+version: 1
+verify:
+  lint: "echo lint-ran"
+  test: "exit 3"
+  run: "echo should-not-run"

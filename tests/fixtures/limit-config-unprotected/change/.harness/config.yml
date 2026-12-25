@@ -1,0 +1,41 @@
+# dev-harness config. Contract: spec/config.schema.json in the dev-harness repo.
+# Strict YAML subset: "key: value", nested keys, and "- item" lists. Quote regexes.
+version: 1
+
+# Commands that prove the code works, run in this order. Leave a step empty to skip it.
+verify:
+  typecheck: ""
+  lint: ""
+  test: ""
+  run: ""
+
+# Rules for prose on changed lines. Prose may instruct; it may never excuse.
+prose:
+  comments:
+    mode: off
+    doc_comments: allow
+    allow:
+      - "EXTERNAL: https?://"
+  markers:
+    mode: require-id
+    pattern: "todo|fixme|hack|xxx|for now|temporary|workaround"
+    id: "H-[0-9]+"
+  new_markdown:
+    mode: deny-new
+    allow:
+      - README.md
+      - AGENTS.md
+      - CLAUDE.md
+      - CHANGELOG.md
+      - docs/
+  agents_md:
+    mode: check
+    max_lines: 60
+    check_refs: true
+    paths:
+      - AGENTS.md
+      - CLAUDE.md
+
+# Path prefixes the prose checks ignore. .harness/ is always ignored.
+exclude:
+  - vendor/

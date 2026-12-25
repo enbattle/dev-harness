@@ -1,0 +1,9 @@
+mkdir fresh && cd fresh && git init -q --object-format=sha256 && git config user.email a@b.invalid && git config user.name a && git config commit.gpgsign false
+mkdir -p .harness
+cp "$(dirname "$H")/../../spec/config.example.yml" .harness/config.yml
+printf 'export const a = 1; // first commit excuse\n' > a.ts
+git add -A
+"$H" verify --no-commands
+git commit -qm root
+unset GITHUB_BASE_REF
+HARNESS=$H sh "$(dirname "$H")/../../adapters/ci/verify.sh"

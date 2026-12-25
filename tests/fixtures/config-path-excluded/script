@@ -1,0 +1,3 @@
+mkdir -p ci
+cp "$(dirname "$H")/../../spec/config.example.yml" ci/harness.yml
+"$H" verify --no-commands --config ci/harness.yml

@@ -1,0 +1,7 @@
+mkdir -p .harness
+cp "$(dirname "$H")/../../spec/config.example.yml" .harness/config.yml
+printf 'a\nb\nc\nd\ne\nf\ng\nh\ni\nj\n' > c.ts
+git add -A && git commit -qm base
+git config diff.interHunkContext 10
+printf 'a\nb\nC\nd\ne\nf\ng\nh\ni\nconst j = 1; // note\n' > c.ts
+"$H" verify --no-commands

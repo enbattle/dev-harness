@@ -1,0 +1,4 @@
+1
++comment src/a.ts:1: new code comment
++comment src/a.ts:3: new code comment
+-src/c.py

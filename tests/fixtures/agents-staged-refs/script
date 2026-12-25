@@ -1,0 +1,7 @@
+mkdir -p .harness scripts
+cp "$(dirname "$H")/../../spec/config.example.yml" .harness/config.yml
+git add -A && git commit -qm config
+printf 'x\n' > scripts/new.sh
+printf 'Run `scripts/new.sh`.\n' > AGENTS.md
+git add AGENTS.md
+"$H" verify --staged --no-commands

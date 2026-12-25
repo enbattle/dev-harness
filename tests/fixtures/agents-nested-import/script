@@ -1,0 +1,8 @@
+mkdir -p .harness pkg
+sed 's#^      - CLAUDE.md$#      - CLAUDE.md\
+      - pkg/CLAUDE.md#' "$(dirname "$H")/../../spec/config.example.yml" > .harness/config.yml
+printf '# Guide\n' > AGENTS.md
+printf '@AGENTS.md\n' > pkg/CLAUDE.md
+printf 'Run `setup.sh --fast` first.\n' >> AGENTS.md
+git add -A && git commit -qm docs
+"$H" verify --no-commands

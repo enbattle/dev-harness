@@ -1,0 +1,4 @@
+1
++marker src/a.ts:2: 'hack' without a tracked ID
++comment src/a.ts:3: new code comment
+-src/b.ts

@@ -1,0 +1,61 @@
+C-1 | README.md | A changed line adds a code comment that is not a license header | comment-ts-bad comment-block comment-shell base-mode path-with-space
+C-2 | README.md | tool directive, doc comment, `EXTERNAL: <url>` note, or marker with a tracked ID | comment-allowed
+C-3 | README.md | A changed line adds a marker word such as `TODO` | marker-code marker-text
+C-4 | README.md | A new markdown file appears outside the allowed paths | markdown-new
+C-5 | README.md | `AGENTS.md` is too long, or a backticked path in it does not exist | agents-lines agents-refs
+C-6 | README.md | Then the `verify` commands run in order | commands-pass
+C-7 | README.md | The first failure stops the run | commands-fail
+C-8 | README.md | Every failure prints how to fix it | comment-ts-bad commands-fail
+C-9 | README.md | Working tree against `HEAD`, including untracked files | worktree-untracked untracked-no-newline
+C-10 | README.md | Staged changes (the pre-commit hook) | init-and-hook
+C-11 | README.md | Changes since the merge-base with `main` (CI) | base-mode
+C-12 | README.md | so existing code in a legacy repo is left alone | legacy-untouched
+C-18 | README.md | The agents check reads each agent file in full on every run | agents-lines
+C-13 | README.md | With `--hook` it also installs a pre-commit hook that runs `harness verify --staged` | init-and-hook
+C-14 | spec/config.schema.json | No flow collections, anchors, block scalars or tags | config-flow
+C-15 | spec/config.schema.json | "additionalProperties": false | config-unknown-key
+C-16 | README.md | Set `doc_comments: deny` to close this | doc-comments-denied
+C-17 | spec/config.schema.json | Path prefixes the diff-based prose checks (comment, marker, markdown) ignore | exclude
+P-1 | PHILOSOPHY.md | New code comments fail, except license headers | comment-ts-bad comment-allowed
+P-2 | PHILOSOPHY.md | must cite a tracked ID | marker-code marker-text
+P-3 | PHILOSOPHY.md | New markdown files fail outside allowed paths | markdown-new
+P-4 | PHILOSOPHY.md | Agent instruction files stay short, and every backticked path they mention must exist | agents-lines agents-refs
+P-5 | PHILOSOPHY.md | The gate is `harness verify`, run by git hooks and CI | init-and-hook
+P-6 | PHILOSOPHY.md | Checks apply to changed lines | legacy-untouched base-mode
+L-1 | README.md | A comment marker inside a regex literal or a multi-line string can be misread | limit-multiline-string
+L-2 | README.md | Files whose type is not in that table get marker checks only | limit-css-unchecked limit-unknown-extension
+L-8 | README.md | An apostrophe in JSX text | limit-apostrophe
+L-9 | README.md | A line added inside an existing block comment is not seen as a comment | limit-block-continuation
+L-3 | README.md | the verify commands run against the working tree, not the staged snapshot | limit-staged-worktree
+L-4 | README.md | Doc comments (`/**`, `///`, `//!`) are allowed anywhere | limit-doc-comment-anywhere
+L-5 | README.md | Tracked IDs are checked for format only | limit-id-format-only
+L-6 | README.md | `exclude` does not apply to the `agents` check | limit-exclude-agents
+L-7 | README.md | The gate does not protect itself yet | limit-config-unprotected
+C-19 | spec/config.schema.json | "additionalProperties": false | config-list-shape
+C-20 | docs/adr/0005-versioned-config-contract.md | Duplicate keys fail | config-duplicate-key
+C-21 | docs/adr/0005-versioned-config-contract.md | A comment may follow a quoted value | config-quoted-comment
+C-22 | docs/adr/0003-prose-may-instruct-never-excuse.md | A tool directive that contains a marker word still needs a tracked ID | directive-markers
+C-23 | docs/adr/0003-prose-may-instruct-never-excuse.md | A tracked ID counts only as a whole token | id-boundary
+C-24 | docs/adr/0001-enforcement-outside-the-agent.md | it checks the last commit | ci-fallback
+P-7 | PHILOSOPHY.md | dev-harness keeps itself honest the same way it keeps a project honest | tests/consistency.sh tests/consistency-mutations.sh
+P-8 | PHILOSOPHY.md | The summary layer is trusted because checks back it | tests/consistency-mutations.sh
+C-25 | docs/adr/0003-prose-may-instruct-never-excuse.md | it excuses only the line it is on | id-per-line id-per-line-prose markers-off-tracked
+C-26 | docs/adr/0003-prose-may-instruct-never-excuse.md | counts only at the start of a comment line and covers only that line | allow-anchored
+C-27 | docs/adr/0003-prose-may-instruct-never-excuse.md | Text after a directive, and inside a multi-line directive block, must be rule names or cite a tracked ID | directive-block directive-grammar directive-prose
+C-28 | docs/adr/0005-versioned-config-contract.md | A check whose `mode` is left out is on | config-defaults
+C-29 | README.md | A name with a slash but no file extension, like `origin/main`, is not treated as a path, nor is an extension or a product name | agents-refs-soft
+C-30 | README.md | Use another config file, relative to the current directory | config-relative
+C-31 | docs/adr/0001-enforcement-outside-the-agent.md | A shallow clone fails | ci-shallow
+C-35 | docs/adr/0001-enforcement-outside-the-agent.md | a root commit is checked in full | ci-root sha256-repo
+C-32 | docs/adr/0001-enforcement-outside-the-agent.md | Verify commands run without git's `GIT_INDEX_FILE` | hook-index
+C-33 | docs/adr/0003-prose-may-instruct-never-excuse.md | Every comment on a line is checked | comments-per-line hash-boundaries
+C-34 | README.md | A changed line adds a code comment that is not a license header | odd-names
+C-36 | README.md | `@` imports resolve relative to the file that contains them | agents-nested-import
+C-37 | README.md | With `--staged` it reads the staged version of each agent file | agents-staged agents-staged-refs
+L-10 | README.md | SQL `/* */`, Lua `--[[ ]]` and Haskell or Elm `{- -}` block comments are not checked | limit-sql-block
+L-11 | README.md | A file whose name contains a newline is skipped | odd-names
+C-38 | docs/adr/0003-prose-may-instruct-never-excuse.md | count only as JavaScript block comments listing names | directive-scope
+C-39 | docs/adr/0004-diff-scoped-ratchet.md | The diff ignores the user's `diff.interHunkContext`, and CRLF line endings are read as LF | interhunk-context crlf
+C-40 | README.md | Working tree against `HEAD`, including untracked files | dash-name
+C-41 | README.md | The file itself is not scanned as a change | config-path-excluded
+L-12 | README.md | After a directive, a rule name with no dash, digit or slash | limit-rule-no-dash

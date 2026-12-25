@@ -1,0 +1,6 @@
+1
++lint-ran
++harness: test failed (exit 3)
++Fix the cause
+-should-not-run
++harness: verify failed

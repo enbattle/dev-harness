@@ -1,0 +1,45 @@
+name: harness
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install shellcheck
+        run: |
+          if ! command -v shellcheck >/dev/null; then
+            if command -v brew >/dev/null; then brew install shellcheck; else sudo apt-get update && sudo apt-get install -y shellcheck; fi
+          fi
+
+      - name: Verify
+        env:
+          HARNESS: core/bin/harness
+          HARNESS_BEFORE: ${{ github.event.before }}
+        run: sh adapters/ci/verify.sh
+
+      - name: Tests under mawk and gawk
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update && sudo apt-get install -y mawk gawk
+          for impl in mawk gawk; do
+            shim="$RUNNER_TEMP/$impl"
+            mkdir -p "$shim"
+            ln -sf "$(command -v "$impl")" "$shim/awk"
+            echo "== $impl"
+            PATH="$shim:$PATH" sh tests/run.sh
+            PATH="$shim:$PATH" sh tests/consistency.sh
+          done
