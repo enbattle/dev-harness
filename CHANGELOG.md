@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- First CI run: fixtures inherited CI's relative `HARNESS` path and their hooks failed. `tests/run.sh` now clears harness and CI variables, and each OS in the CI matrix reports on its own.
 - Fixes from the third code review:
   - `global` and `eslint-env` count as directives only in JavaScript block comments, and editor mode lines only on line 1 or 2.
   - After a directive, words count as rule names only if they look like one. `upstream:` and `API BUG` are prose.

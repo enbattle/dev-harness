@@ -1,5 +1,6 @@
 #!/bin/sh
 set -u
+unset HARNESS HARNESS_BEFORE GITHUB_BASE_REF GIT_INDEX_FILE
 
 here=$(cd "$(dirname "$0")" && pwd)
 root=$(cd "$here/.." && pwd)
