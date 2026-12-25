@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- CI and the CI template use `actions/checkout@v5`, which runs on Node.js 24.
 - First CI run: fixtures inherited CI's relative `HARNESS` path and their hooks failed. `tests/run.sh` now clears harness and CI variables, and each OS in the CI matrix reports on its own.
 - Fixes from the third code review:
   - `global` and `eslint-env` count as directives only in JavaScript block comments, and editor mode lines only on line 1 or 2.
