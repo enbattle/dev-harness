@@ -1,0 +1,37 @@
+version: 1
+
+verify:
+  lint: "sh tests/lint.sh"
+  test: "sh tests/run.sh && sh tests/consistency.sh && sh tests/consistency-mutations.sh"
+
+prose:
+  comments:
+    mode: deny-new
+    doc_comments: allow
+    allow:
+      - "EXTERNAL: https?://"
+  markers:
+    mode: require-id
+    pattern: "todo|fixme|hack|xxx|for now|temporary|workaround"
+    id: "H-[0-9]+"
+  new_markdown:
+    mode: deny-new
+    allow:
+      - README.md
+      - AGENTS.md
+      - CLAUDE.md
+      - CHANGELOG.md
+      - PHILOSOPHY.md
+      - templates/
+      - docs/
+  agents_md:
+    mode: check
+    max_lines: 60
+    check_refs: true
+    paths:
+      - AGENTS.md
+      - CLAUDE.md
+
+exclude:
+  - tests/fixtures/
+  - spec/

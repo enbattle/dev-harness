@@ -1,0 +1,4 @@
+mkdir -p sub
+cp "$(dirname "$H")/../../spec/config.example.yml" sub/alt.yml
+git add -A && git commit -qm config
+cd sub && "$H" verify --config ./alt.yml --no-commands

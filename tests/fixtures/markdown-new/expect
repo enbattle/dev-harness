@@ -1,0 +1,5 @@
+1
++markdown NOTES.md: new markdown file outside the allowed paths
++markdown plans/PLAN.mdx: new markdown file outside the allowed paths
+-markdown docs/guide.md
+-markdown pkg/README.md

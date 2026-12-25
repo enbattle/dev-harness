@@ -1,0 +1,5 @@
+unset GITHUB_BASE_REF
+printf 'a\n' > f && git add -A && git commit -qm one
+printf 'b\n' > f && git commit -qam two
+git clone -q --depth 1 "file://$PWD" shallow
+cd shallow && HARNESS=$H HARNESS_BEFORE=deadbeefdeadbeefdeadbeefdeadbeefdeadbeef sh "$(dirname "$H")/../../adapters/ci/verify.sh"

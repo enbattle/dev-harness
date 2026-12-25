@@ -1,0 +1,6 @@
+mkdir -p .harness
+printf 'version: 1\nverify:\n  test: "grep -q good state.txt"\n' > .harness/config.yml
+printf 'bad\n' > state.txt
+git add -A
+printf 'good\n' > state.txt
+"$H" verify --staged

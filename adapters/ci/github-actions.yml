@@ -1,0 +1,32 @@
+# Copy to .github/workflows/harness.yml in your project.
+name: harness
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      HARNESS_REPO: enbattle/dev-harness
+      HARNESS_REF: main
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Install dev-harness
+        run: |
+          git init -q "$RUNNER_TEMP/dev-harness"
+          git -C "$RUNNER_TEMP/dev-harness" fetch -q --depth 1 "https://github.com/$HARNESS_REPO.git" "$HARNESS_REF"
+          git -C "$RUNNER_TEMP/dev-harness" checkout -q FETCH_HEAD
+          echo "HARNESS=$RUNNER_TEMP/dev-harness/core/bin/harness" >> "$GITHUB_ENV"
+
+      - name: Verify
+        env:
+          HARNESS_BEFORE: ${{ github.event.before }}
+        run: sh "$RUNNER_TEMP/dev-harness/adapters/ci/verify.sh"

@@ -1,0 +1,7 @@
+mkdir -p .harness
+cp "$(dirname "$H")/../../spec/config.example.yml" .harness/config.yml
+git add -A && git commit -qm config
+awk 'BEGIN { for (i = 1; i <= 70; i++) print "line " i }' > AGENTS.md
+git add AGENTS.md
+head -50 AGENTS.md > short && mv short AGENTS.md
+"$H" verify --staged --no-commands

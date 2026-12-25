@@ -1,0 +1,4 @@
+1
++comment a.ts:1: new code comment
++root commit; checking all of it
+-git diff failed

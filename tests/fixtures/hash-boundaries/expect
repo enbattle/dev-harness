@@ -1,0 +1,6 @@
+1
++comment src/s.sh:1: new code comment
++comment src/s.sh:2: new code comment
++comment src/c.rs:1: new code comment
+-src/s.sh:3
+-src/r.awk

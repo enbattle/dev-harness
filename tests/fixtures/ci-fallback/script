@@ -1,0 +1,7 @@
+unset GITHUB_BASE_REF
+mkdir -p .harness
+cp "$(dirname "$H")/../../spec/config.example.yml" .harness/config.yml
+git add -A && git commit -qm config
+printf 'export const a = 1; // pushed without a before commit\n' > a.ts
+git add -A && git commit -qm change
+HARNESS=$H HARNESS_BEFORE=deadbeefdeadbeefdeadbeefdeadbeefdeadbeef sh "$(dirname "$H")/../../adapters/ci/verify.sh"

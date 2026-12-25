@@ -1,0 +1,5 @@
+"$H" init --hook
+"$H" verify
+printf 'const a = 1; // excuse\n' > a.ts
+git add -A
+if git commit -qm bad; then echo COMMITTED; else echo BLOCKED; fi

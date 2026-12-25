@@ -1,0 +1,6 @@
+1
++comment tool.sh:2: new code comment
++comment tool.sh:3: new code comment
++comment bin/tool:2: new code comment
+-comment tool.sh:1
+-comment bin/tool:1

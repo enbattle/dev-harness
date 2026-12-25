@@ -1,0 +1,8 @@
+1
++agents AGENTS.md:3: `docs/missing.md` does not exist
++agents CLAUDE.md:3: `~/absent.txt` does not exist
+-origin/main
+-feature/x
+-shared.md
+-Node.js
+-`.md`

@@ -1,0 +1,6 @@
+1
++comment src/a.ts:2: new code comment
++comment src/a.ts:3-4: new code comment (2 lines)
++How to fix:
+-comment src/a.ts:1
+-comment src/a.ts:5

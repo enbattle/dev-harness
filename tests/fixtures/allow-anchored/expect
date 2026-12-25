@@ -1,0 +1,6 @@
+1
++comment src/a.ts:2: new code comment
++comment src/a.ts:4: new code comment
+-src/a.ts:6
+-src/a.ts:8
++comment src/a.ts:9: new code comment

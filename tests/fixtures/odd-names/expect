@@ -1,0 +1,4 @@
+1
++comment we"ird.ts:1: new code comment
++markdown no"tes.md: new markdown file outside the allowed paths
++skipping a file whose name contains a newline
